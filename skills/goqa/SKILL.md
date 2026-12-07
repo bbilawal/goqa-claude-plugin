@@ -24,20 +24,8 @@ API with the user's own API key.
 the key the user entered when enabling the plugin; skip the setup below. If a tool answers 401, ask the user to set
 the key again with `/plugin` → goqa → Configure (never in the chat).
 
-Without the plugin, download it once (Node 18 or later, no dependencies), outside the repository so it is never committed:
-
-```sh
-mkdir -p ~/.goqa && curl -fsSLo ~/.goqa/goqa-mcp.mjs https://goqa.ai/mcp/goqa-mcp.mjs
-claude mcp add goqa --env GOQA_API_KEY=goqa_… -- node ~/.goqa/goqa-mcp.mjs
-```
-
-The second line holds the key: let the user run it themselves (it lands in their shell history, not in your
-transcript), and do not add `--scope project`, which writes the key into `.mcp.json` in the repository.
-
-Other clients: `{ "command": "node", "args": ["/path/to/goqa-mcp.mjs"], "env": { "GOQA_API_KEY": "goqa_…" } }`.
-
-Hosted instead (nothing to download): `claude mcp add --transport http goqa https://goqa.ai/api/mcp --header "Authorization: Bearer goqa_…"`,
-the same tools and key rules; again let the user run it, since it holds the key.
+Without the plugin, the user connects the hosted server themselves (it holds the key, so let them run it, and never
+add `--scope project`): `claude mcp add --transport http goqa https://goqa.ai/api/mcp --header "Authorization: Bearer goqa_…"`.
 
 Tools (read-only ones use no credit):
 
@@ -73,16 +61,14 @@ How to work with them:
 ## Option 2: CI scripts (gates in a pipeline)
 
 Each script is one file, Node 18 or later, no dependencies, and reads `GOQA_API_KEY` from the environment (a CI
-secret):
+secret). The user downloads them from https://goqa.ai/ci/ (see the CI/CD section of https://goqa.ai/docs) and
+commits them to the pipeline; then:
 
 ```sh
-curl -fsSLo goqa-audit.mjs https://goqa.ai/ci/goqa-audit.mjs
 node goqa-audit.mjs --url https://staging.example.com --fail-on-security high --junit goqa-audit.xml
 
-curl -fsSLo goqa-test-runs.mjs https://goqa.ai/ci/goqa-test-runs.mjs
 node goqa-test-runs.mjs --set <test case set id> --junit goqa-cases.xml
 
-curl -fsSLo goqa-api-checks.mjs https://goqa.ai/ci/goqa-api-checks.mjs
 node goqa-api-checks.mjs --spec https://api.example.com/openapi.json
 ```
 
