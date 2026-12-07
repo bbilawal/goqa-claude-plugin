@@ -1,0 +1,14 @@
+{
+  "name": "goqa",
+  "owner": { "name": "GoQA", "url": "https://goqa.ai" },
+  "metadata": { "description": "GoQA plugins for Claude" },
+  "plugins": [
+    {
+      "name": "goqa",
+      "source": "./",
+      "description": "AI QA from Claude: website audits, saved test case runs, API checks and release verdicts.",
+      "category": "testing",
+      "homepage": "https://goqa.ai"
+    }
+  ]
+}

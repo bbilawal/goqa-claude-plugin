@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "goqa": {
+      "type": "http",
+      "url": "https://goqa.ai/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.goqa_api_key}"
+      }
+    }
+  }
+}
