@@ -1,6 +1,7 @@
 {
   "name": "goqa",
-  "version": "1.0.1",
+  "displayName": "GoQA",
+  "version": "1.0.2",
   "description": "AI QA from Claude: audit websites (accessibility, security headers, broken links, visual changes), run your saved GoQA test cases in a real browser, check APIs from OpenAPI/Postman, and get a release verdict.",
   "author": { "name": "GoQA", "url": "https://goqa.ai" },
   "homepage": "https://goqa.ai",
