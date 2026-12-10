@@ -1,31 +1,28 @@
 ---
 name: goqa
-description: Run GoQA website audits, saved test case sets and API checks from a coding agent, and read their results. Use when the user asks to audit a site for accessibility, security headers, broken links or visual changes, to run their saved GoQA test cases, to check an API from its OpenAPI/Swagger/Postman description, or to gate CI on GoQA results.
+description: Run GoQA website audits, saved test case sets and API checks from a coding agent, and read their results. Use when the user asks to audit a site for accessibility, security headers, broken links or visual changes, to run their saved GoQA test cases, to check an API from its OpenAPI/Swagger/Postman description, or to get a release verdict for a test set.
 ---
 
 # GoQA
 
 GoQA (https://goqa.ai) audits websites, runs saved test cases in a real browser and checks APIs. This skill tells
-you how to drive it from an agent through GoQA's MCP server and CI scripts. Everything goes through GoQA's public
+you how to drive it from an agent through GoQA's hosted MCP server. Everything goes through GoQA's public
 API with the user's own API key.
 
 ## Before you start
 
 - The user needs a GoQA API key: they create one at https://goqa.ai/settings/api-keys. Never ask them to paste it
-  into the chat and never write it into a file in the repository: it goes in the environment (`GOQA_API_KEY`) or the
-  MCP client's configuration.
+  into the chat and never write it into a file in the repository: it goes in the plugin's configuration
+  (`/plugin` → goqa → Configure), which keeps it in the OS secure store.
 - Audits, test runs and API checks use the user's plan credits (one crawl credit per audit, per case run and per API
   check run on Free and Starter). Say so before starting one, and do not start more than the user asked for.
 - Only audit sites the user owns or is allowed to test.
 
-## Option 1: the MCP server (interactive work)
+## The MCP tools
 
-**Installed as the GoQA Claude plugin?** The `goqa_*` tools are already connected to `https://goqa.ai/api/mcp` with
-the key the user entered when enabling the plugin; skip the setup below. If a tool answers 401, ask the user to set
+The `goqa_*` tools are connected to `https://goqa.ai/api/mcp` with
+the key the user entered when enabling the plugin. If a tool answers 401, ask the user to set
 the key again with `/plugin` → goqa → Configure (never in the chat).
-
-Without the plugin, the user connects the hosted server themselves (it holds the key, so let them run it, and never
-add `--scope project`): `claude mcp add --transport http goqa https://goqa.ai/api/mcp --header "Authorization: Bearer goqa_…"`.
 
 Tools (read-only ones use no credit):
 
@@ -44,9 +41,6 @@ Tools (read-only ones use no credit):
 | `goqa_list_monitors` | Uptime, heartbeat and DNS monitors and their state | none |
 | `goqa_run_api_checks` | Call the GET endpoints of an API description and check them | one crawl |
 | `goqa_compare_api_specs` | Breaking changes between two API descriptions | none |
-| `goqa_agent_context` | A Work Agent's steps and guardrails plus a project's domain (key with Drafts or read) | none |
-| `goqa_submit_draft` | Save a Work Agent's output as a draft in the GoQA approval inbox (key with Drafts); a person approves it there | none |
-| `goqa_list_drafts` | Your Work Agent drafts and their status (key with Drafts or read) | none |
 
 How to work with them:
 
@@ -58,33 +52,6 @@ How to work with them:
 4. A failed case's first failing step and its reason are in `goqa_get_test_set`; use them to point at the code to
    fix, then run the set again.
 
-## Option 2: CI scripts (gates in a pipeline)
-
-Each script is one file, Node 18 or later, no dependencies, and reads `GOQA_API_KEY` from the environment (a CI
-secret). The user downloads them from https://goqa.ai/ci/ (see the CI/CD section of https://goqa.ai/docs) and
-commits them to the pipeline; then:
-
-```sh
-node goqa-audit.mjs --url https://staging.example.com --fail-on-security high --junit goqa-audit.xml
-
-node goqa-test-runs.mjs --set <test case set id> --junit goqa-cases.xml
-
-node goqa-api-checks.mjs --spec https://api.example.com/openapi.json
-```
-
-- `goqa-audit.mjs` fails the build on security findings at or above `--fail-on-security` (high by default) and,
-  when asked, above `--max-accessibility`, `--max-broken-links` or `--max-visual-changes`; `--new-only` counts only
-  findings the previous audit of that URL did not have. Exit codes: 0 passed, 1 thresholds crossed, 2 the audit did
-  not complete, 3 usage or sign-in error.
-- `goqa-test-runs.mjs` runs a saved set and fails on a failing case; `--cases 1,3`, `--rerun-failed`, `--fail-fast`
-  and `--select-changed` narrow a run. The set needs an active schedule (Run on a schedule on goqa.ai/test-cases):
-  the CI run is that schedule's run. Exit codes: 0 passed, 1 a case failed or could not run, 2 the run could not be
-  done, 3 usage, sign-in or set-up error (for example no schedule, or it is paused).
-- `goqa-api-checks.mjs` calls the GET endpoints of an OpenAPI, Swagger or Postman description and fails on a
-  failing check.
-- `goqa-sync.mjs` keeps a set's cases in a `*.goqa.json` file in the repository (tests as code).
-- Each script's first comment lines list all its options and exit codes: read them before using a flag.
-
 ## Where to learn more
 
-https://goqa.ai/docs (CI/CD, MCP server and API sections).
+https://goqa.ai/docs (MCP server and API sections).

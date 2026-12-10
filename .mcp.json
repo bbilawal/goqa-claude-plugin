@@ -2,7 +2,7 @@
   "mcpServers": {
     "goqa": {
       "type": "http",
-      "url": "https://goqa.ai/api/mcp",
+      "url": "https://goqa.ai/api/mcp?toolset=core",
       "headers": {
         "Authorization": "Bearer ${user_config.goqa_api_key}"
       }
