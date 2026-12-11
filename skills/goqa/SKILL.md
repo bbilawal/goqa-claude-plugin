@@ -7,22 +7,20 @@ description: Run GoQA website audits, saved test case sets and API checks from a
 
 GoQA (https://goqa.ai) audits websites, runs saved test cases in a real browser and checks APIs. This skill tells
 you how to drive it from an agent through GoQA's hosted MCP server. Everything goes through GoQA's public
-API with the user's own API key.
+API with the user's own GoQA sign-in.
 
 ## Before you start
 
-- The user needs a GoQA API key: they create one at https://goqa.ai/settings/api-keys. Never ask them to paste it
-  into the chat and never write it into a file in the repository: it goes in the plugin's configuration
-  (`/plugin` → goqa → Configure), which keeps it in the OS secure store.
+- The user signs in to GoQA in the browser the first time a tool is used (OAuth); never ask for a password,
+  key or token in the chat.
 - Audits, test runs and API checks use the user's plan credits (one crawl credit per audit, per case run and per API
   check run on Free and Starter). Say so before starting one, and do not start more than the user asked for.
 - Only audit sites the user owns or is allowed to test.
 
 ## The MCP tools
 
-The `goqa_*` tools are connected to `https://goqa.ai/api/mcp` with
-the key the user entered when enabling the plugin. If a tool answers 401, ask the user to set
-the key again with `/plugin` → goqa → Configure (never in the chat).
+The `goqa_*` tools are connected to `https://goqa.ai/api/mcp` through the user's
+GoQA sign-in. If a tool answers 401, ask the user to run `/mcp`, pick goqa and Authenticate.
 
 Tools (read-only ones use no credit):
 

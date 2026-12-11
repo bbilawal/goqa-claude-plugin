@@ -4,7 +4,7 @@ GoQA (https://goqa.ai) is an AI QA platform. This plugin connects Claude to GoQA
 
 ## Install
 
-Requires a GoQA account and an API key from https://goqa.ai/settings/api-keys.
+Requires a GoQA account (free plan works).
 
 ```sh
 claude plugin install goqa --marketplace bbilawal/goqa-claude-plugin
@@ -17,7 +17,7 @@ Or inside Claude Code:
 /plugin install goqa@goqa
 ```
 
-When you enable the plugin, Claude Code asks for your GoQA API key. It is stored in your operating system's secure store, never in a file in your project. To change it later: `/plugin`, pick `goqa`, Configure.
+The first time Claude uses a GoQA tool, Claude Code opens goqa.ai in your browser: sign in and allow the connection (read: list and read your audits, test sets and monitors; run: start audits, test runs and API checks). No key is copied anywhere. To sign in again or switch accounts, run `/mcp`, pick `goqa`, Authenticate. To disconnect, revoke the "Connected app" in GoQA Settings → API keys.
 
 ## What's included
 
@@ -38,20 +38,20 @@ When you enable the plugin, Claude Code asks for your GoQA API key. It is stored
 
 ## Data and privacy
 
-The plugin sends only what a tool call needs to GoQA's own server, goqa.ai (run by GoQA, the publisher of this plugin): the URL, test set or API description you ask about, and your API key. It does not read or send your conversation, files or Claude memory. Results are stored in your GoQA account. See https://goqa.ai/privacy.
+The plugin sends only what a tool call needs to GoQA's own server, goqa.ai (run by GoQA, the publisher of this plugin): the URL, test set or API description you ask about, and the access token from your sign-in. It does not read or send your conversation, files or Claude memory. Results are stored in your GoQA account. See https://goqa.ai/privacy.
 
 ## Troubleshooting
 
-- A tool answers 401: the key is missing or revoked. Create a new one at https://goqa.ai/settings/api-keys and set it with `/plugin` → goqa → Configure.
+- A tool answers 401: your sign-in expired or was disconnected. Run `/mcp`, pick `goqa`, Authenticate.
 - A tool answers 402: your plan is out of credits.
-- A tool answers 403: the key lacks that permission (read or run) in GoQA settings.
+- A tool answers 403: the connection lacks that permission; reconnect and allow both read and run.
 
 ## Credits and safety
 
 - Audits, test runs and API checks use your GoQA plan credits (one crawl credit per audit, per case run and per API check run on Free and Starter). Read-only tools use no credit.
 - No tool deletes anything. `goqa_run_test_set` saves results to your account.
 - Only audit sites you own or are allowed to test.
-- The server only accepts requests with your API key; keys can be limited to read or run scopes in GoQA settings.
+- The server only accepts requests from your signed-in connection; you can disconnect it at any time in GoQA Settings → API keys.
 
 ## Support
 
