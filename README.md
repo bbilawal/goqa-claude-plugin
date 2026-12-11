@@ -2,11 +2,11 @@
 
 GoQA is an AI QA platform. This plugin connects Claude to GoQA's hosted MCP server so Claude can audit websites (accessibility, security headers, broken links, visual changes), run your saved GoQA test case sets in a real browser, check APIs from an OpenAPI/Swagger/Postman description, compare two API descriptions for breaking changes, and give a release verdict for a test set.
 
-## Getting started
+## Signing in
 
-Requires a GoQA account (free plan works). Add the plugin from the Claude plugin directory.
+Requires a GoQA account (free plan works).
 
-The first time Claude uses a GoQA tool, Claude Code opens GoQA in your browser: sign in and allow the connection (read: list and read your audits, test sets and monitors; run: start audits, test runs and API checks). No key is copied anywhere. To sign in again or switch accounts, run `/mcp`, pick `goqa`, Authenticate. To disconnect, revoke the "Connected app" in GoQA Settings → API keys.
+The first time Claude uses a GoQA tool, Claude Code opens GoQA in your browser: sign in and allow the connection (read: list and read your audits, test sets and monitors; run: start audits, test runs and API checks). No key is copied anywhere. To sign in again or switch accounts, re-authenticate GoQA in Claude Code's MCP server list. To disconnect, revoke the "Connected app" in GoQA Settings → API keys.
 
 ## What's included
 
@@ -31,7 +31,7 @@ The plugin sends only what a tool call needs to GoQA's own server (run by GoQA, 
 
 ## Troubleshooting
 
-- A tool answers 401: your sign-in expired or was disconnected. Run `/mcp`, pick `goqa`, Authenticate.
+- A tool answers 401: your sign-in expired or was disconnected. Re-authenticate GoQA in Claude Code's MCP server list.
 - A tool answers 402: your plan is out of credits.
 - A tool answers 403: the connection lacks that permission; reconnect and allow both read and run.
 
