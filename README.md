@@ -1,23 +1,12 @@
 # GoQA plugin for Claude
 
-GoQA (https://goqa.ai) is an AI QA platform. This plugin connects Claude to GoQA's hosted MCP server (https://goqa.ai/api/mcp) so Claude can audit websites (accessibility, security headers, broken links, visual changes), run your saved GoQA test case sets in a real browser, check APIs from an OpenAPI/Swagger/Postman description, compare two API descriptions for breaking changes, and give a release verdict for a test set.
+GoQA is an AI QA platform. This plugin connects Claude to GoQA's hosted MCP server so Claude can audit websites (accessibility, security headers, broken links, visual changes), run your saved GoQA test case sets in a real browser, check APIs from an OpenAPI/Swagger/Postman description, compare two API descriptions for breaking changes, and give a release verdict for a test set.
 
-## Install
+## Getting started
 
-Requires a GoQA account (free plan works).
+Requires a GoQA account (free plan works). Add the plugin from the Claude plugin directory.
 
-```sh
-claude plugin install goqa --marketplace bbilawal/goqa-claude-plugin
-```
-
-Or inside Claude Code:
-
-```
-/plugin marketplace add bbilawal/goqa-claude-plugin
-/plugin install goqa@goqa
-```
-
-The first time Claude uses a GoQA tool, Claude Code opens goqa.ai in your browser: sign in and allow the connection (read: list and read your audits, test sets and monitors; run: start audits, test runs and API checks). No key is copied anywhere. To sign in again or switch accounts, run `/mcp`, pick `goqa`, Authenticate. To disconnect, revoke the "Connected app" in GoQA Settings → API keys.
+The first time Claude uses a GoQA tool, Claude Code opens GoQA in your browser: sign in and allow the connection (read: list and read your audits, test sets and monitors; run: start audits, test runs and API checks). No key is copied anywhere. To sign in again or switch accounts, run `/mcp`, pick `goqa`, Authenticate. To disconnect, revoke the "Connected app" in GoQA Settings → API keys.
 
 ## What's included
 
@@ -31,14 +20,14 @@ The first time Claude uses a GoQA tool, Claude Code opens goqa.ai in your browse
 
 ## Example prompts
 
-- "Audit https://staging.example.com with GoQA and list the worst accessibility and security findings."
+- "Audit my staging site with GoQA and list the worst accessibility and security findings."
 - "Run my GoQA test set Checkout and tell me which cases failed and why."
 - "Is the Checkout test set ready to ship? Give me the GoQA release verdict."
-- "Check the API at https://api.example.com/openapi.json and compare it with last release's spec for breaking changes."
+- "Check my API from its OpenAPI description and compare it with last release's spec for breaking changes."
 
 ## Data and privacy
 
-The plugin sends only what a tool call needs to GoQA's own server, goqa.ai (run by GoQA, the publisher of this plugin): the URL, test set or API description you ask about, and the access token from your sign-in. It does not read or send your conversation, files or Claude memory. Results are stored in your GoQA account. See https://goqa.ai/privacy.
+The plugin sends only what a tool call needs to GoQA's own server (run by GoQA, the publisher of this plugin): the URL, test set or API description you ask about, and the access token from your sign-in. It does not read or send your conversation, files or Claude memory. Results are stored in your GoQA account. The privacy policy is linked from the plugin listing.
 
 ## Troubleshooting
 
@@ -55,7 +44,7 @@ The plugin sends only what a tool call needs to GoQA's own server, goqa.ai (run 
 
 ## Support
 
-Docs: https://goqa.ai/docs · Contact: https://goqa.ai/contact · Privacy: https://goqa.ai/privacy · Terms: https://goqa.ai/terms
+Docs, contact, privacy policy and terms are linked from the plugin listing.
 
 ## License
 

@@ -5,7 +5,7 @@ description: Run GoQA website audits, saved test case sets and API checks from a
 
 # GoQA
 
-GoQA (https://goqa.ai) audits websites, runs saved test cases in a real browser and checks APIs. This skill tells
+GoQA audits websites, runs saved test cases in a real browser and checks APIs. This skill tells
 you how to drive it from an agent through GoQA's hosted MCP server. Everything goes through GoQA's public
 API with the user's own GoQA sign-in.
 
@@ -19,7 +19,7 @@ API with the user's own GoQA sign-in.
 
 ## The MCP tools
 
-The `goqa_*` tools are connected to `https://goqa.ai/api/mcp` through the user's
+The `goqa_*` tools are connected to GoQA's hosted MCP server through the user's
 GoQA sign-in. If a tool answers 401, ask the user to run `/mcp`, pick goqa and Authenticate.
 
 Tools (read-only ones use no credit):
@@ -52,4 +52,4 @@ How to work with them:
 
 ## Where to learn more
 
-https://goqa.ai/docs (MCP server and API sections).
+GoQA's docs (MCP server and API sections), linked from the plugin listing.
